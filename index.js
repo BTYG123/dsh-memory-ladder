@@ -48,7 +48,7 @@ export const Config = z.object({
 export default class MemoryLadderEngine extends BasicCompactionEngine {
   static Config = Config
 
-  static inject = ['llm', 'tokenMeter', 'sessions']
+  static inject = ['llm', 'tokenMeter', 'sessions', 'sessionProjections']
 
   constructor(ctx, config = {}) {
     const settings = config ?? {}

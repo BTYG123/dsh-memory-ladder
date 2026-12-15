@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] — 2026-12-15
+
+DSH 0.3 compatibility.
+
+### Changed
+
+- Inject `sessionProjections` alongside the inherited compaction services. DSH
+  0.3's `BasicCompactionEngine` registers its answered-route projection in the
+  base constructor, so a subclass that replaced `static inject` without this
+  service could not start.
+- Declare the supported DSH range in `engines.dsh` and allow the 0.3.0-rc.2
+  packages in the existing peer-dependency declaration while keeping the
+  0.2.1-rc.5 test matrix working.
+
 ## [0.4.0] — 2026-11-14
 
 Per-tier archive pointers, so a summary line can be traced back to its source.
