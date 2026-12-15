@@ -150,9 +150,9 @@ dsh plugin --profile <你的 profile> add git+https://github.com/BTYG123/dsh-mem
 
 - 本仓库的安装根通过 `overrides.zod = 4.6.6` 修复已知的集合校验内存耗尽漏洞；集成测试和已记录请求的离线重放均通过。npm 不会把依赖包内的 overrides 自动应用到宿主工程，作为 bundle 安装时仍需由 Harness 宿主统一管理其 Zod 版本。
 
-- 在 **`@deepseek-ai/dsh@0.2.1-rc.5` + Node 22/24** 上验证通过。
+- 已更新到 **`@deepseek-ai/dsh@0.3.0-rc.2` + Node 24.22.3+** 并在服务器 Web profile 上验证；单元测试仍使用 0.2.1-rc.5 的 peer fixture。
 - 继承 `@deepseek-ai/dsh-compaction-basic` 的 `BasicCompactionEngine`：压缩事务（括号锁、收缩校验、表面替换）来自上游，本包只替换触发策略与 `summarize()`。
-- `compactRegion()` 是公开契约，相对稳定；构造函数与基类字段属于实现细节，**上游重构可能导致本包失效**。`peerDependencies` 已 pin 到 `0.2.1-rc.5`。
+- `compactRegion()` 是公开契约，相对稳定；构造函数与基类字段属于实现细节，**上游重构可能导致本包失效**。`engines.dsh` 声明为 `^0.3.0-rc.2`，peer range 同时保留 0.2.1-rc.5 供测试 fixture 使用。
 
 ## 每层可回溯（v0.4+）
 

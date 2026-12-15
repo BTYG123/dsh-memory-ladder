@@ -120,7 +120,7 @@ See the table in `README.md`. Defaults: `newestFraction = 1/3`, `tierCount = 6`,
 
 ## Compatibility
 
-Verified against `@deepseek-ai/dsh@0.2.1-rc.5` on Node 22/24. The package extends `BasicCompactionEngine` from `@deepseek-ai/dsh-compaction-basic` (MIT): the transaction is upstream, only the policy and `summarize()` are replaced. `peerDependencies` pins that version; an upstream refactor of the base class can break this package.
+Updated for `@deepseek-ai/dsh@0.3.0-rc.2` on Node 24.22.3+ and verified in the server Web profile; the unit suite still uses 0.2.1-rc.5 peer fixtures. The package extends `BasicCompactionEngine` from `@deepseek-ai/dsh-compaction-basic` (MIT): the transaction is upstream, only the policy and `summarize()` are replaced. `engines.dsh` declares `^0.3.0-rc.2`; an upstream refactor of the base class can break this package.
 
 ## Limitations
 
